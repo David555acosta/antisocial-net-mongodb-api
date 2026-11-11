@@ -11,7 +11,10 @@ const {
   validatorSchema,
 } = require("../middlewares/generalValidators/validators");
 
-const { validatorUnique , validatorPostBelongsToUser } = require("../middlewares/userValidator");
+const {
+  validatorUnique,
+  validatorPostBelongsToUser,
+} = require("../middlewares/userValidator");
 const { schemaUser } = require("../schemas/user.schema");
 
 /**
@@ -85,9 +88,6 @@ router.delete(
   userController.deleteUserById,
 );
 
-
-
-
 // ==========================================
 // RUTAS DE POSTS ASOCIADAS AL USUARIO
 // ==========================================
@@ -98,10 +98,10 @@ router.delete(
  * - Valida que el ID del usuario sea válido y que el usuario exista.
  */
 router.post(
-    "/:id/posts",
-    validadorId,
-    validatorExist(User),
-    postController.createPost
+  "/:id/posts",
+  validadorId,
+  validatorExist(User),
+  postController.createPost,
 );
 
 /**
@@ -110,11 +110,11 @@ router.post(
  * - Valida que el usuario exista. (Luego en el controlador validaremos que el post le pertenezca).
  */
 router.put(
-    "/:id/posts/:postId",
-    validadorId,             // Valida que el :id de usuario sea válido
-    validatorExist(User),    // Valida que el usuario exista en la BD
-    validatorPostBelongsToUser, // Valida que el postId sea válido, exista y sea del usuario
-    postController.updatePostById
+  "/:id/posts/:postId",
+  validadorId, // Valida que el :id de usuario sea válido
+  validatorExist(User), // Valida que el usuario exista en la BD
+  validatorPostBelongsToUser, // Valida que el postId sea válido, exista y sea del usuario
+  postController.updatePostById,
 );
 
 /**
@@ -122,13 +122,18 @@ router.put(
  * Elimina una publicación específica de este usuario.
  */
 router.delete(
-    "/:id/posts/:postId",
-    validadorId,
-    validatorExist(User),
-    validatorPostBelongsToUser,
-    postController.deletePostById
+  "/:id/posts/:postId",
+  validadorId,
+  validatorExist(User),
+  validatorPostBelongsToUser,
+  postController.deletePostById,
 );
 
-
+router.post(
+  "/:id/posts/:postId/comments",
+  validatorIdParam(["id", "postId"]),
+  checkBelongsTo(Post, "userId", "postId"),
+  postController.addCommentToUserPost,
+);
 
 module.exports = router;
