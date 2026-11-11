@@ -11,6 +11,9 @@ app.use(express.json());
 
 app.use('/redSocial/tag', routes.tagRoutes);
 
+// Rutas de usuarios.
+app.use('/redSocial/users', routes.userRoutes);
+
 // Siempre al final: ruta inexistente y manejo central de errores
 app.use(notFound);
 app.use(errorHandler);

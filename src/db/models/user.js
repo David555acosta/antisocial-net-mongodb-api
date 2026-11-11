@@ -32,13 +32,14 @@ const userSchema = new mongoose.Schema({
     following: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
-    }],
-   
-    // Conservo el timestamps en false como en el TP1.
-    // Esto significa que no se almacenarán automáticamente las 
-    // fechas de creación y actualización del documento.
-    timestamps: false
-});
+    }],}, 
+    {
+        // Conservo el timestamps en false como en el TP1.
+        // Esto significa que no se almacenarán automáticamente las 
+        // fechas de creación y actualización del documento.
+        timestamps: false
+    }
+);
 
 // Registro del modelo User en Mongoose.
 module.exports = mongoose.model('User', userSchema);

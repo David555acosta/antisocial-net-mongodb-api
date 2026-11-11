@@ -1,3 +1,7 @@
 const tagRoutes = require('./tagRoutes');
+const userRoutes = require('./userRoutes');
 
-module.exports = { tagRoutes };
+module.exports = { 
+    tagRoutes, 
+    userRoutes 
+};
