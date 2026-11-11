@@ -60,4 +60,33 @@ const validatorUnique = (modelo, campo) => {
     };
 };
 
-module.exports = { validatorUnique };
+
+// Middleware para verificar que el post exista y pertenezca al usuario de la URL
+const validatorPostBelongsToUser = async (req, res, next) => {
+    try {
+        const { id: userId, postId } = req.params;
+
+        // Opcional: Validar formato del postId antes de buscar por si acaso
+        if (!esObjectId(postId)) {
+            return res.status(400).json({
+                message: `El postId ${postId} no es un id válido`
+            });
+        }
+
+        const post = await Post.findOne({ _id: postId, userId: userId });
+        
+        if (!post) {
+            return res.status(404).json({
+                message: "La publicación no existe o no pertenece a este usuario."
+            });
+        }
+
+        // Si quieres, puedes inyectar el post en req para usarlo luego en el controlador y evitar buscarlo de nuevo
+        req.post = post;
+        next();
+    } catch (error) {
+        next(error);
+    }
+};
+
+module.exports = { validatorUnique , validatorPostBelongsToUser };
