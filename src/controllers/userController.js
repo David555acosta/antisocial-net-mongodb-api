@@ -1,4 +1,6 @@
+const mongoose = require('mongoose');
 const User = require('../db/models/user');
+
 /**  
  * Por el momento solo migro a MongoDB endpoints que son de User,
  * Falta migrar el resto de endpoints que contenía este archivo
@@ -68,18 +70,43 @@ const updateUserById = async (req, res) => {
 }
 
 /**
- * Elimina un usuario de la base de datos con su ObjectId.
- * 
  * DELETE /redSocial/users/:id
  * 
- * Pendiente: implementar eliminación consistente de referencias, posts
- *  y comentarios asociados al usuario eliminado.
+ * Elimina un usuario y limpia sus referencias
+ * en followers y following de otros usuarios.
+ *
+ *
+ * Utilizamos una transacción para garantizar
+ * que las operaciones se completen juntas.
+ *
+ * Pendiente: coordinar el borrado de Posts
+ * y Comments con sus respectivos responsables.
  */
 const deleteUserById = async (req, res) => {
-    await User.findByIdAndDelete(req.params.id); // Equivalente a destroy() de Sequelize
+    const { id } = req.params;
+    // mongoose.connection.transaction agrupa las operaciones en uan transacción;
+    // Si ocurre un error antes de completarla, se revierten los cambios
+    await mongoose.connection.transaction(async (session) => {
 
-    return res.status(200).json({ 
-        message: 'Usuario eliminado correctamente' 
+        // Eliminamos las referencias al usuario
+        // en todos los arrays followers y following.
+        await User.updateMany( // Busca todos los documentos de la colección User y modifica los que tengan referencias al usuario eliminado
+            {},
+            {
+                $pull: { // Elimina ese identificador de ambos array, sin borrar otros seguidores.
+                    followers: id,
+                    following: id
+                }
+            },
+            { session }
+        );
+
+        // Eliminamos el documento del usuario.
+        await User.findByIdAndDelete(id, { session }); // Elimina el documento del usuario
+    });
+
+    return res.status(200).json({
+        message: 'Usuario eliminado correctamente'
     });
 };
 
