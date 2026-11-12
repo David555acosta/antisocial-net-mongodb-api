@@ -2,14 +2,19 @@ const { Router } = require("express");
 const router = Router();
 
 const User = require("../db/models/user");
+const Post = require("../db/models/post");
+
 const userController = require("../controllers/userController");
 const postController = require("../controllers/postController");
 
+// Asegúrate de importar los middlewares que usas en las rutas:
 const {
   validadorId,
   validatorExist,
   validatorSchema,
-} = require("../middlewares/generalValidators/validators");
+  validatorIdParam, // <-- Añadir si faltaba
+  checkBelongsTo     // <-- Añadir si faltaba
+} = require("../middlewares/generalValidators/validators"); // Ajusta la ruta si es diferente
 
 const {
   validatorUnique,
@@ -91,49 +96,4 @@ router.delete(
 // ==========================================
 // RUTAS DE POSTS ASOCIADAS AL USUARIO
 // ==========================================
-
-/**
- * POST /redSocial/users/:id/posts
- * Crea una nueva publicación perteneciente a este usuario.
- * - Valida que el ID del usuario sea válido y que el usuario exista.
- */
-router.post(
-  "/:id/posts",
-  validadorId,
-  validatorExist(User),
-  postController.createPost,
-);
-
-/**
- * PUT /redSocial/users/:id/posts/:postId
- * Actualiza una publicación específica de este usuario.
- * - Valida que el usuario exista. (Luego en el controlador validaremos que el post le pertenezca).
- */
-router.put(
-  "/:id/posts/:postId",
-  validadorId, // Valida que el :id de usuario sea válido
-  validatorExist(User), // Valida que el usuario exista en la BD
-  validatorPostBelongsToUser, // Valida que el postId sea válido, exista y sea del usuario
-  postController.updatePostById,
-);
-
-/**
- * DELETE /redSocial/users/:id/posts/:postId
- * Elimina una publicación específica de este usuario.
- */
-router.delete(
-  "/:id/posts/:postId",
-  validadorId,
-  validatorExist(User),
-  validatorPostBelongsToUser,
-  postController.deletePostById,
-);
-
-router.post(
-  "/:id/posts/:postId/comments",
-  validatorIdParam(["id", "postId"]),
-  checkBelongsTo(Post, "userId", "postId"),
-  postController.addCommentToUserPost,
-);
-
 module.exports = router;

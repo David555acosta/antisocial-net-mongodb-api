@@ -1,9 +1,6 @@
 const Post = require("../db/models/post");
 const Tag = require("../db/models/tag");
 
-const Post = require("../models/Post");
-const Comment = require("../models/Comment"); // Asumiendo que tienes este modelo para los comentarios
-
 /**
  * 1. Dado un post, devuelve el usuario que lo creó.
  * Ruta: GET /api/posts/:id/author
@@ -59,10 +56,6 @@ const getPostComments = async (req, res, next) => {
   }
 };
 
-module.exports = {
-  getPostAuthor,
-  getPostComments,
-};
 
 // Usuario -> Post
 /////////////////////////////////////////////////
@@ -144,39 +137,41 @@ const deletePostById = async (req, res, next) => {
 
 
 const addCommentToUserPost = async (req, res, next) => {
-    try {
-        // Extraemos ambos IDs directamente de los parámetros de la URL
-        const { id: authorId, postId } = req.params; // :id (dueño del post) o renómbralo según tu ruta
-        const { userId } = req.params; // O el nombre del param que use el autor del comentario si viaja en la URL
-        
-        // Lo que viene en el body es netamente el contenido (puede ser un string o un objeto con la propiedad content)
-        const { content } = req.body; 
+  try {
+    // Extraemos ambos IDs directamente de los parámetros de la URL
+    const { id: authorId, postId } = req.params; // :id (dueño del post) o renómbralo según tu ruta
+    const { userId } = req.params; // O el nombre del param que use el autor del comentario si viaja en la URL
 
-        const updatedPost = await Post.findByIdAndUpdate(
-            postId,
-            {
-                $push: {
-                    comments: {
-                        userId: userId, // Quien escribe el comentario (venido de params)
-                        content: content, // El texto del comentario (venido de body)
-                        createdAt: new Date()
-                    }
-                }
-            },
-            { new: true }
-        );
+    // Lo que viene en el body es netamente el contenido (puede ser un string o un objeto con la propiedad content)
+    const { content } = req.body;
 
-        res.status(201).json({
-            message: "Comentario agregado con éxito",
-            post: updatedPost
-        });
-    } catch (error) {
-        next(error);
-    }
+    const updatedPost = await Post.findByIdAndUpdate(
+      postId,
+      {
+        $push: {
+          comments: {
+            userId: userId, // Quien escribe el comentario (venido de params)
+            content: content, // El texto del comentario (venido de body)
+            createdAt: new Date()
+          }
+        }
+      },
+      { new: true }
+    );
+
+    res.status(201).json({
+      message: "Comentario agregado con éxito",
+      post: updatedPost
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 
 module.exports = {
+  getPostAuthor,
+  getPostComments,
   createPost,
   updatePostById,
   deletePostById,
