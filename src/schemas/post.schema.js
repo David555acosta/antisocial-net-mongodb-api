@@ -1,5 +1,5 @@
 const Joi = require('joi');
-const { objectId } = require('./ruta-a-tu-archivo-de-objectId'); // Importas tu helper existente
+const { objectId } = require('./objectId'); // Importas tu helper existente
 
 // Esquema para validar cada imagen individual dentro del array
 const postImageValidatorSchema = Joi.object({
@@ -14,7 +14,7 @@ const postImageValidatorSchema = Joi.object({
         })
 });
 
-const createPostSchema = Joi.object({
+const schemaPost = Joi.object({
     description: Joi.string()
         .allow('', null)
         .max(500)
@@ -24,7 +24,7 @@ const createPostSchema = Joi.object({
         }),
     userId: objectId('El ID del usuario').optional(),
 
-    // Array de imágenes: opcional, puede no venir ninguna o hasta 1000 como máximo
+
     post_images: Joi.array()
         .items(postImageValidatorSchema)
         .max(1000)
@@ -48,5 +48,5 @@ const createPostSchema = Joi.object({
 });
 
 module.exports = {
-    createPostSchema
+    schemaPost
 };

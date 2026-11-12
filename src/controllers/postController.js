@@ -1,29 +1,36 @@
 const Post = require("../db/models/post");
 const Tag = require("../db/models/tag");
 
-/**
- * 1. Dado un post, devuelve el usuario que lo creó.
- * Ruta: GET /api/posts/:id/author
- */
+
+const getAllPost = async (req, res, next) => {
+
+
+  const post = await Post.find();
+
+  res.json({
+    posts: post
+  });
+};
+
+
+const getPostById = async (req, res, next) => {
+
+  const { id } = req.params;
+
+
+  const post = await Post.findById(id).populate("userId");
+
+  res.json({
+    author: post.userId,
+  });
+
+};
+
+//dado un post que se vea el autor
 const getPostAuthor = async (req, res, next) => {
   try {
     const { id } = req.params;
-
-    // Buscamos el post y poblamos la referencia al usuario creador
-    const post = await Post.findById(id).populate("userId"); // Reemplaza 'userId' por el nombre real del campo en tu schema
-
-    if (!post) {
-      return res.status(404).json({
-        message: "La publicación no existe.",
-      });
-    }
-
-    // Si el post existe pero no tiene un usuario asociado por alguna razón
-    if (!post.userId) {
-      return res.status(404).json({
-        message: "No se encontró el usuario creador de esta publicación.",
-      });
-    }
+    const post = await Post.findById(id).populate("userId");
 
     res.json({
       author: post.userId,
@@ -33,18 +40,11 @@ const getPostAuthor = async (req, res, next) => {
   }
 };
 
-/**
- * 2. Dado un post, devuelve todos sus comentarios.
- * Ruta: GET /api/posts/:id/comments
- */
+
+//dado un post que se vean todos sus comentarios
 const getPostComments = async (req, res, next) => {
   try {
     const { id } = req.params;
-
-    // Opcional pero recomendado: Verificar primero si el post existe
-    const postExists = await Post.findById(id);
-
-    // Buscamos todos los comentarios que pertenezcan a este postId
     const comments = await Comment.find({ postId: id }); // Reemplaza 'postId' por el campo FK en tu modelo Comment
 
     res.json({
@@ -57,9 +57,7 @@ const getPostComments = async (req, res, next) => {
 };
 
 
-// Usuario -> Post
-/////////////////////////////////////////////////
-// 1. Crear una publicación asociada a un usuario
+
 const createPost = async (req, res, next) => {
   try {
     const { id: userId } = req.params; // El ID del usuario viene de la URL
@@ -90,8 +88,7 @@ const createPost = async (req, res, next) => {
       description,
       userId,
       post_images: post_images || [],
-      tags: tagIds,
-      comentarios: [], // Arranca sin comentarios
+      tags: tagIds
     });
 
     return res.status(201).json({
@@ -138,11 +135,11 @@ const deletePostById = async (req, res, next) => {
 
 const addCommentToUserPost = async (req, res, next) => {
   try {
-    // Extraemos ambos IDs directamente de los parámetros de la URL
-    const { id: authorId, postId } = req.params; // :id (dueño del post) o renómbralo según tu ruta
-    const { userId } = req.params; // O el nombre del param que use el autor del comentario si viaja en la URL
 
-    // Lo que viene en el body es netamente el contenido (puede ser un string o un objeto con la propiedad content)
+    const { id: authorId, postId } = req.params;
+    const { userId } = req.params;
+
+
     const { content } = req.body;
 
     const updatedPost = await Post.findByIdAndUpdate(
@@ -170,10 +167,12 @@ const addCommentToUserPost = async (req, res, next) => {
 
 
 module.exports = {
-  getPostAuthor,
-  getPostComments,
+  getAllPost,
+  getPostById,
   createPost,
   updatePostById,
   deletePostById,
+  getPostAuthor,
+  getPostComments,
   addCommentToUserPost
 };

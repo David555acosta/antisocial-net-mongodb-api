@@ -6,6 +6,7 @@ const Post = require("../db/models/post");
 
 const userController = require("../controllers/userController");
 const postController = require("../controllers/postController");
+const commentController = require("../controllers/commentController")
 
 // Asegúrate de importar los middlewares que usas en las rutas:
 const {
@@ -20,6 +21,8 @@ const {
   validatorUnique
 } = require("../middlewares/userValidator");
 const { schemaUser } = require("../schemas/user.schema");
+const { schemaPost } = require("../schemas/post.schema");
+const { schemaComment } = require("../schemas/comment.schema");
 
 /**
  * GET /redSocial/users
@@ -92,52 +95,70 @@ router.delete(
   userController.deleteUserById,
 );
 
-// ==========================================
+
 // RUTAS DE POSTS ASOCIADAS AL USUARIO
-// ==========================================
+
+
+
+//Post
 
 router.post(
-    "/:id/posts",
-    validadorId,                          // 1. Valida formato de :id (400)
-    validatorExist(User),
-    validatorSchema(Post),                // 2. Valida que el usuario exista en BD (404)
-    postController.createPost             // 3. Controlador de creación
+  "/:id/posts",
+  validadorId,
+  validatorExist(User),
+  validatorSchema(schemaPost),
+  postController.createPost
 );
 
-/**
- * PUT /redSocial/users/:id/posts/:postId
- * Actualiza una publicación específica de este usuario.
- */
+
 router.put(
-    "/:id/posts/:postId",
-    validatorIdParam(["id", "postId"]),   // 1. Valida el formato de AMBOS IDs de la URL (400)
-    validatorExist(User),                 // 2. Valida que el usuario exista (404)
-    checkBelongsTo(Post, "userId", "postId"), // 3. Valida que el post exista y pertenezca al usuario (404)
-    postController.updatePostById         // 4. Controlador de actualización
+  "/:id/posts/:postId",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(User),
+  checkBelongsTo(Post, "userId", "postId"),
+  validatorSchema(schemaPost),
+  postController.updatePostById
 );
 
-/**
- * DELETE /redSocial/users/:id/posts/:postId
- * Elimina una publicación específica de este usuario.
- */
+
 router.delete(
-    "/:id/posts/:postId",
-    validatorIdParam(["id", "postId"]),   // 1. Valida el formato de AMBOS IDs de la URL (400)
-    validatorExist(User),                 // 2. Valida que el usuario exista (404)
-    checkBelongsTo(Post, "userId", "postId"), // 3. Reemplaza al antiguo validador específico de borrado
-    postController.deletePostById         // 4. Controlador de eliminación
+  "/:id/posts/:postId",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(User),
+  checkBelongsTo(Post, "userId", "postId"),
+  postController.deletePostById
 );
 
-/**
- * POST /redSocial/users/:id/posts/:postId/comments
- * Agrega un comentario a una publicación del usuario.
- */
+
+
+////Comentarios
+
 router.post(
-    "/:id/posts/:postId/comments",
-    validatorIdParam(["id", "postId"]),   // 1. Valida formato de AMBOS IDs (400)
-    validatorExist(User),                 // 💡 Recomendable: asegurar que el usuario dueno también exista antes de comentar
-    checkBelongsTo(Post, "userId", "postId"), // 2. Valida pertenencia del post al usuario (404)
-    postController.addCommentToUserPost   // 3. Controlador para agregar el comentario
+  "/:id/posts/:postId/comments",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(User),
+  checkBelongsTo(Post, "userId", "postId"),
+  validatorSchema(schemaComment),
+  commentController.addComment
+);
+
+
+router.put(
+  "/:id/posts/:postId/comments",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(User),
+  checkBelongsTo(Post, "userId", "postId"),
+  validatorSchema(schemaComment),
+  commentController.updateComment
+);
+
+
+router.delete(
+  "/:id/posts/:postId/comments",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(User),
+  checkBelongsTo(Post, "userId", "postId"),
+  commentController.deleteComment
 );
 
 

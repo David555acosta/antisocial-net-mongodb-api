@@ -7,7 +7,7 @@ const postImageSchema = new mongoose.Schema({
         required: true,
         trim: true
     }
-}, { _id: false }); // Opcional: _id: false si no necesitas un _id independiente por cada imagen incrustada
+}, { _id: false });
 
 // Sub-esquema para los comentarios incrustados con referencia al usuario
 const commentSchema = new mongoose.Schema({
@@ -35,7 +35,7 @@ const postSchema = new mongoose.Schema({
         required: false,
         trim: true,
         validate: {
-            validator: function(v) {
+            validator: function (v) {
                 // Si viene un valor (no es undefined ni null), validamos que no sea un string vacío
                 return v == null || v.length > 0;
             },
@@ -43,26 +43,20 @@ const postSchema = new mongoose.Schema({
         }
     },
 
-    // Referencia al usuario autor del post
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true
     },
 
-    // Atributo calculado para la fecha de creación
     created_at: {
         type: Date,
         default: Date.now
     },
-
-    // Atributo incrustado para las imágenes del post
     post_images: [postImageSchema],
 
-    // Atributo incrustado para los comentarios (que a su vez referencian a un User)
     comentarios: [commentSchema],
 
-    // Array de referencias hacia los Tags (permite que el Tag exista aunque se borre del post)
     tags: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Tag'
@@ -71,5 +65,5 @@ const postSchema = new mongoose.Schema({
     timestamps: false // Mantenemos timestamps en false como acordamos / definiste
 });
 
-// Registro y exportación del modelo Post
+
 module.exports = mongoose.model('Post', postSchema);
