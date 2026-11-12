@@ -2,7 +2,8 @@ const express = require("express");
 const router = express.Router();
 const postController = require("../controllers/postController");
 
-const { validadorId } = require("../middlewares/generalValidators/validators");
+const { validadorId , validatorExist } = require("../middlewares/generalValidators/validators");
+const Post = require("../db/models/post");
 
 //traer todos los posts , se podria agregar una paginacion o que filtre por tag simulando scroll
 router.get("/",postController.getAllPost);

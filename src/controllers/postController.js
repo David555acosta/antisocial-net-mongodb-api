@@ -1,42 +1,25 @@
 const Post = require("../db/models/post");
 const Tag = require("../db/models/tag");
 
-
 const getAllPost = async (req, res, next) => {
-
-
   const post = await Post.find().select({
     description: 1,
     userId: 1,
     _id: 1,
-    comments: { $slice: 5 }
+    comments: { $slice: 5 },
   });
 
   res.json({
-    posts: post
+    posts: post,
   });
 };
 
-
 const getPostById = async (req, res, next) => {
-
-  const { id } = req.params;
-
-
-  const post = await Post.findById(id).select({
-    created_at: 1,
-    description: 1,
-    post_images: { $slice: 3 },
-    tags: 1,
-    comments: { $slice: 10 },
-    userId: 1,
-    _id: 1
-  });
+  const post = await Post.findById(req.params.id);
 
   res.json({
     post: post,
   });
-
 };
 
 //dado un post que se vea el autor
@@ -53,7 +36,6 @@ const getPostAuthor = async (req, res, next) => {
   }
 };
 
-
 //dado un post que se vean todos sus comentarios
 const getPostComments = async (req, res, next) => {
   try {
@@ -68,8 +50,6 @@ const getPostComments = async (req, res, next) => {
     next(error);
   }
 };
-
-
 
 ///desde usuario
 
@@ -103,7 +83,7 @@ const createPost = async (req, res, next) => {
       description,
       userId,
       post_images: post_images || [],
-      tags: tagIds
+      tags: tagIds,
     });
 
     return res.status(201).json({
@@ -147,13 +127,10 @@ const deletePostById = async (req, res, next) => {
   }
 };
 
-
 const addCommentToUserPost = async (req, res, next) => {
   try {
-
     const { id: authorId, postId } = req.params;
     const { userId } = req.params;
-
 
     const { content } = req.body;
 
@@ -164,22 +141,21 @@ const addCommentToUserPost = async (req, res, next) => {
           comments: {
             userId: userId,
             content: content,
-            createdAt: new Date()
-          }
-        }
+            createdAt: new Date(),
+          },
+        },
       },
-      { new: true }
+      { new: true },
     );
 
     res.status(201).json({
       message: "Comentario agregado con éxito",
-      post: updatedPost
+      post: updatedPost,
     });
   } catch (error) {
     next(error);
   }
 };
-
 
 module.exports = {
   getAllPost,
@@ -189,5 +165,5 @@ module.exports = {
   deletePostById,
   getPostAuthor,
   getPostComments,
-  addCommentToUserPost
+  addCommentToUserPost,
 };

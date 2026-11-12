@@ -6,7 +6,7 @@ const Post = require("../db/models/post");
 
 const userController = require("../controllers/userController");
 const postController = require("../controllers/postController");
-const commentController = require("../controllers/commentController")
+const commentController = require("../controllers/commentController");
 
 // Asegúrate de importar los middlewares que usas en las rutas:
 const {
@@ -14,12 +14,10 @@ const {
   validatorExist,
   validatorSchema,
   validatorIdParam, // <-- Añadir si faltaba
-  checkBelongsTo     // <-- Añadir si faltaba
+  checkBelongsTo, // <-- Añadir si faltaba
 } = require("../middlewares/generalValidators/validators"); // Ajusta la ruta si es diferente
 
-const {
-  validatorUnique
-} = require("../middlewares/userValidator");
+const { validatorUnique } = require("../middlewares/userValidator");
 const { schemaUser } = require("../schemas/user.schema");
 const { schemaPost } = require("../schemas/post.schema");
 const { schemaComment } = require("../schemas/comment.schema");
@@ -95,10 +93,7 @@ router.delete(
   userController.deleteUserById,
 );
 
-
 // RUTAS DE POSTS ASOCIADAS AL USUARIO
-
-
 
 //Post
 
@@ -107,9 +102,8 @@ router.post(
   validadorId,
   validatorExist(User),
   validatorSchema(schemaPost),
-  postController.createPost
+  postController.createPost,
 );
-
 
 router.put(
   "/:id/posts/:postId",
@@ -117,45 +111,43 @@ router.put(
   validatorExist(User),
   checkBelongsTo(Post, "userId", "postId"),
   validatorSchema(schemaPost),
-  postController.updatePostById
+  postController.updatePostById,
 );
-
 
 router.delete(
   "/:id/posts/:postId",
   validatorIdParam(["id", "postId"]),
   validatorExist(User),
   checkBelongsTo(Post, "userId", "postId"),
-  postController.deletePostById
+  postController.deletePostById,
 );
 
-
-
 ////Comentarios
-
 
 router.post(
   "/:id/posts/:postId/comments",
   validatorIdParam(["id", "postId"]),
-  validatorExist(Post), 
-  validatorSchema(schemaComment),
-  commentController.addComment
+  validatorExist(User, "id"), // Verifica que el autor exista
+  validatorExist(Post, "postId"), // Verifica que el post exista
+  validatorSchema(schemaComment), // Asegúrate de que schemaComment NO exija userId en el body si ya viene por params
+  commentController.addComment,
 );
 
 router.put(
   "/:id/posts/:postId/comments/:commentId",
   validatorIdParam(["id", "postId", "commentId"]),
-  validatorExist(Post),
+  validatorExist(User, "id"),
+  validatorExist(Post, "postId"), // Verifica que commentId exista y pertenezca a :id
   validatorSchema(schemaComment),
-  commentController.updateComment
+  commentController.updateComment,
 );
 
 router.delete(
   "/:id/posts/:postId/comments/:commentId",
   validatorIdParam(["id", "postId", "commentId"]),
-  validatorExist(Post),
-  commentController.deleteComment
+  validatorExist(User, "id"),
+  validatorExist(Post, "postId"), // Verifica que commentId exista y pertenezca a :id
+  commentController.deleteComment,
 );
-
 
 module.exports = router;
