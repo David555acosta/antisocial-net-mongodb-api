@@ -110,6 +110,7 @@ router.post(
 );
 
 /**
+ * *
  * PUT /redSocial/users/:id/posts/:postId
  * Actualiza una publicación específica de este usuario.
  * - Valida que el usuario exista. (Luego en el controlador validaremos que el post le pertenezca).
