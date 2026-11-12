@@ -14,20 +14,23 @@ app.use('/redSocial/tag', routes.tagRoutes);
 // Rutas de usuarios.
 app.use('/redSocial/users', routes.userRoutes);
 // Rutas de followers.
-app.use('/redSocial/followers', routes.followerRoutes);
+app.use("/redSocial/followers", routes.followerRoutes);
+
+//rutas para posts.
+app.use("/redSocial/posts", routes.postRoutes);
 
 // Siempre al final: ruta inexistente y manejo central de errores
 app.use(notFound);
 app.use(errorHandler);
 
 const start = async () => {
-    try {
-        await connectDB();
+  try {
+    await connectDB();
         app.listen(PORT, () => console.log(`La APP está escuchando en el puerto ${PORT}...`));
-    } catch (error) {
+  } catch (error) {
         console.error('No se pudo iniciar la aplicación:', error.message);
-        process.exit(1);
-    }
+    process.exit(1);
+  }
 };
 
 start();
