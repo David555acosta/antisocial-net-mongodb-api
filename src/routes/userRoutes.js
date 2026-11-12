@@ -97,11 +97,6 @@ router.delete(
 // RUTAS DE POSTS ASOCIADAS AL USUARIO
 // ==========================================
 
-/**
- * POST /redSocial/users/:id/posts
- * Crea una nueva publicación perteneciente a este usuario.
- * - Valida que el ID del usuario sea válido y que el usuario exista.
- */
 router.post(
   "/:id/posts",
   validadorId,
@@ -110,16 +105,14 @@ router.post(
 );
 
 /**
- * *
  * PUT /redSocial/users/:id/posts/:postId
  * Actualiza una publicación específica de este usuario.
- * - Valida que el usuario exista. (Luego en el controlador validaremos que el post le pertenezca).
  */
 router.put(
   "/:id/posts/:postId",
-  validadorId, // Valida que el :id de usuario sea válido
-  validatorExist(User), // Valida que el usuario exista en la BD
-  validatorPostBelongsToUser, // Valida que el postId sea válido, exista y sea del usuario
+  validadorId, 
+  validatorExist(User), 
+  validatorPostBelongsToUser, 
   postController.updatePostById,
 );
 
@@ -135,11 +128,16 @@ router.delete(
   postController.deletePostById,
 );
 
+/**
+ * POST /redSocial/users/:id/posts/:postId/comments
+ * Agrega un comentario a una publicación del usuario.
+ */
 router.post(
   "/:id/posts/:postId/comments",
   validatorIdParam(["id", "postId"]),
   checkBelongsTo(Post, "userId", "postId"),
   postController.addCommentToUserPost,
 );
+
 
 module.exports = router;
