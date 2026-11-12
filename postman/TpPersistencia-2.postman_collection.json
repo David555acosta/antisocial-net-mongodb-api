@@ -1,0 +1,1098 @@
+{
+  "info": {
+    "_postman_id": "69991127-4da7-471d-93dc-b33667fa1f7b",
+    "name": "TpPersistencia-2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52635966",
+    "_collection_link": "https://go.postman.co/collection/52635966-69991127-4da7-471d-93dc-b33667fa1f7b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Persistencia",
+      "item": [
+        {
+          "name": "Tag",
+          "item": [
+            {
+              "name": "CreationTag",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"phyton\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ListenTag",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ObtainTag",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag/6af5e2c52610a2ff915a0baf",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag",
+                    "6af5e2c52610a2ff915a0baf"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateTag",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"coca-zero\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag/6af5e2c52610a2ff915a0baf",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag",
+                    "6af5e2c52610a2ff915a0baf"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/TagDuplicate",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"coca-zero\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/TagShort",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"a\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/ExtraAttribute",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"react\", \"extra\": 1}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/IDTagWrong",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag/123",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag",
+                    "123"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/IDNonExistent",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag/65f1a2b3c4d5e6f7a8b9c0d1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag",
+                    "65f1a2b3c4d5e6f7a8b9c0d1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "EiminatedTag",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/tag/6af5b14d2610a2ff915a0bac",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "tag",
+                    "6af5b14d2610a2ff915a0bac"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "User",
+          "item": [
+            {
+              "name": "CreatedUser",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nickName\": \"coke\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ListenUser",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ObtainUser",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3db2610a2ff915a0bad",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3db2610a2ff915a0bad"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateUser",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nickName\": \"elCapo\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3db2610a2ff915a0bad",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3db2610a2ff915a0bad"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/NicknameDuplicate",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nickName\": \"elCapo\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/NicknameShort",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nickName\": \"abc\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/ExtraAttribute",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nickName\": \"nuevoUser\", \"age\": 22}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/UserNoExist",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/65f1a2b3c4d5e6f7a8b9c0d1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "65f1a2b3c4d5e6f7a8b9c0d1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteUser",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3db2610a2ff915a0bad",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3db2610a2ff915a0bad"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Follower",
+          "item": [
+            {
+              "name": "FollowUser",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"followerId\": \"6af5e4382610a2ff915a0bb2\", \"followedId\": \"6af5b3e32610a2ff915a0bae\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ListenFollowers",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ViewFollows",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers/user/6af5b3e32610a2ff915a0bae/followers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers",
+                    "user",
+                    "6af5b3e32610a2ff915a0bae",
+                    "followers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ViewFollow",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers/user/6af5e4382610a2ff915a0bb2/following",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers",
+                    "user",
+                    "6af5e4382610a2ff915a0bb2",
+                    "following"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/followMe",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"followerId\": \"6af5b3e32610a2ff915a0bae\", \"followedId\": \"6af5b3e32610a2ff915a0bae\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/FollowDuplicate",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"followerId\": \"6af5e4382610a2ff915a0bb2\", \"followedId\": \"6af5b3e32610a2ff915a0bae\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/FollowUserNonExistent",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"followerId\": \"6af5b3e32610a2ff915a0bae\", \"followedId\": \"65f1a2b3c4d5e6f7a8b9c0d1\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "unfollow",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers/6af5e4382610a2ff915a0bb2/6af5b3e32610a2ff915a0bae",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers",
+                    "6af5e4382610a2ff915a0bb2",
+                    "6af5b3e32610a2ff915a0bae"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/Unfollow",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/followers/6af5b3e32610a2ff915a0bae/6af5e4382610a2ff915a0bb2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "followers",
+                    "6af5b3e32610a2ff915a0bae",
+                    "6af5e4382610a2ff915a0bb2"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Comments/Post",
+          "item": [
+            {
+              "name": "CreatedPostWithImage",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"description\": \"Primer post\",\r\n  \"post_images\": [\r\n    {\r\n      \"url\": \"https://ejemplo.com/foto.jpg\"\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3e32610a2ff915a0bae/posts",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3e32610a2ff915a0bae",
+                    "posts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdatePost",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"Post editado\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3e32610a2ff915a0bae/posts/6af5f97f2610a2ff915a0bb4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3e32610a2ff915a0bae",
+                    "posts",
+                    "6af5f97f2610a2ff915a0bb4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ViewAuthorPost",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/posts/6af5f97f2610a2ff915a0bb4/author",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "posts",
+                    "6af5f97f2610a2ff915a0bb4",
+                    "author"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "AddComment",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"Buen post!\", \"userId\": \"6af5e4382610a2ff915a0bb2\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3e32610a2ff915a0bae/posts/6af5f97f2610a2ff915a0bb4/comments",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3e32610a2ff915a0bae",
+                    "posts",
+                    "6af5f97f2610a2ff915a0bb4",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/AddCommentNewPost",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"Hola\", \"comentarios\": []}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5e4382610a2ff915a0bb2/posts",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5e4382610a2ff915a0bb2",
+                    "posts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/URLInvalid",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"Hola\", \"post_images\": [{\"url\": \"no-es-una-url\"}]}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3e32610a2ff915a0bae/posts",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3e32610a2ff915a0bae",
+                    "posts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/PostNoRelationUser",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"Hack\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5e4382610a2ff915a0bb2/posts/6af5f97f2610a2ff915a0bb4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5e4382610a2ff915a0bb2",
+                    "posts",
+                    "6af5f97f2610a2ff915a0bb4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Error/DeletePost",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5b3e32610a2ff915a0bae/posts/6af5f97f2610a2ff915a0bb4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5b3e32610a2ff915a0bae",
+                    "posts",
+                    "6af5f97f2610a2ff915a0bb4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ListenPost",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/posts",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "posts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PostById",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/posts/6af6046a139d07475e9aeb50",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "posts",
+                    "6af6046a139d07475e9aeb50"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ListenComments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/posts/6af60b5d139d07475e9aeb55/comments",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "posts",
+                    "6af60b5d139d07475e9aeb55",
+                    "comments"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UpdateComments",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"description\": \"Comentario editado\", \"userId\": \"6af5e4382610a2ff915a0bb2\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5e4382610a2ff915a0bb2/posts/6af60b5d139d07475e9aeb55/comments/6af6474841f9b23cf00ce0b4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5e4382610a2ff915a0bb2",
+                    "posts",
+                    "6af60b5d139d07475e9aeb55",
+                    "comments",
+                    "6af6474841f9b23cf00ce0b4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DeleteComment",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/redSocial/users/6af5e4382610a2ff915a0bb2/posts/6af60b5d139d07475e9aeb55/comments/6af6474841f9b23cf00ce0b4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "redSocial",
+                    "users",
+                    "6af5e4382610a2ff915a0bb2",
+                    "posts",
+                    "6af60b5d139d07475e9aeb55",
+                    "comments",
+                    "6af6474841f9b23cf00ce0b4"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

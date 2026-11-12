@@ -32,15 +32,6 @@
           }
         }
       },
-      "User": {
-        "type": "object",
-        "properties": {
-          "_id": { "type": "string", "example": "6732a1b2c3d4e5f6a7b8c9d0" },
-          "nickName": { "type": "string", "example": "gerardo_dev" },
-          "followers": { "type": "array", "items": { "type": "string" } },
-          "following": { "type": "array", "items": { "type": "string" } }
-        }
-      },
       "FollowerInput": {
         "type": "object",
         "required": ["followerId", "followedId"],
@@ -78,10 +69,6 @@
                 "url": { "type": "string", "format": "uri", "example": "https://ejemplo.com/imagen.jpg" }
               }
             }
-          },
-          "tags": {
-            "type": "array",
-            "items": { "type": "string", "example": "6732a1b2c3d4e5f6a7b8c9d5" }
           }
         }
       },
@@ -323,6 +310,48 @@
         }
       }
     },
+    "/posts": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Obtener todas las publicaciones",
+        "responses": {
+          "200": { "description": "Lista de publicaciones" }
+        }
+      }
+    },
+    "/posts/{id}": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Obtener publicación por ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Detalle de la publicación" },
+          "400": { "description": "ID inválido" }
+        }
+      }
+    },
+    "/posts/{id}/author": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Obtener el autor de una publicación",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Autor del post" },
+          "400": { "description": "ID inválido" }
+        }
+      }
+    },
+    "/posts/{id}/comments": {
+      "get": {
+        "tags": ["Comments"],
+        "summary": "Obtener todos los comentarios de un post",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Lista de comentarios del post" },
+          "400": { "description": "ID inválido" }
+        }
+      }
+    },
     "/users/{id}/posts": {
       "post": {
         "tags": ["Posts"],
@@ -369,17 +398,6 @@
         }
       }
     },
-    "/posts/{id}/author": {
-      "get": {
-        "tags": ["Posts"],
-        "summary": "Obtener el autor de una publicación",
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
-        "responses": {
-          "200": { "description": "Autor del post" },
-          "400": { "description": "ID inválido" }
-        }
-      }
-    },
     "/users/{id}/posts/{postId}/comments": {
       "post": {
         "tags": ["Comments"],
@@ -395,6 +413,39 @@
         "responses": {
           "201": { "description": "Comentario agregado" },
           "400": { "description": "Error de validación" },
+          "404": { "description": "Usuario o post no encontrado" }
+        }
+      }
+    },
+    "/users/{id}/posts/{postId}/comments/{commentId}": {
+      "put": {
+        "tags": ["Comments"],
+        "summary": "Actualizar comentario de un post",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "postId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "commentId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CommentInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Comentario actualizado" },
+          "400": { "description": "Error de validación" },
+          "404": { "description": "Usuario o post no encontrado" }
+        }
+      },
+      "delete": {
+        "tags": ["Comments"],
+        "summary": "Eliminar comentario de un post",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "postId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "commentId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Comentario eliminado" },
           "404": { "description": "Usuario o post no encontrado" }
         }
       }
