@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-
+//
 // Solo acepta un ObjectId o un string hexadecimal de 24 caracteres.
 // (mongoose.isValidObjectId también da true para cualquier string de 12 caracteres.)
 const esObjectId = (valor) => mongoose.isObjectIdOrHexString(valor);
