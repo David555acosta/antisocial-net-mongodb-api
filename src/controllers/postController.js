@@ -5,7 +5,12 @@ const Tag = require("../db/models/tag");
 const getAllPost = async (req, res, next) => {
 
 
-  const post = await Post.find();
+  const post = await Post.find().select({
+    description: 1,
+    userId: 1,
+    _id: 1,
+    comments: { $slice: 5 }
+  });
 
   res.json({
     posts: post
@@ -18,10 +23,18 @@ const getPostById = async (req, res, next) => {
   const { id } = req.params;
 
 
-  const post = await Post.findById(id).populate("userId");
+  const post = await Post.findById(id).select({
+    created_at: 1,
+    description: 1,
+    post_images: { $slice: 3 },
+    tags: 1,
+    comments: { $slice: 10 },
+    userId: 1,
+    _id: 1
+  });
 
   res.json({
-    author: post.userId,
+    post: post,
   });
 
 };
@@ -45,11 +58,11 @@ const getPostAuthor = async (req, res, next) => {
 const getPostComments = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const comments = await Comment.find({ postId: id }); // Reemplaza 'postId' por el campo FK en tu modelo Comment
+    const post = await Post.findById(id).populate("comentarios.userId");
 
     res.json({
-      total: comments.length,
-      comments,
+      total: post.comentarios.length,
+      comments: post.comentarios, //
     });
   } catch (error) {
     next(error);
@@ -57,6 +70,8 @@ const getPostComments = async (req, res, next) => {
 };
 
 
+
+///desde usuario
 
 const createPost = async (req, res, next) => {
   try {
@@ -147,8 +162,8 @@ const addCommentToUserPost = async (req, res, next) => {
       {
         $push: {
           comments: {
-            userId: userId, // Quien escribe el comentario (venido de params)
-            content: content, // El texto del comentario (venido de body)
+            userId: userId,
+            content: content,
             createdAt: new Date()
           }
         }

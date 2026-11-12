@@ -134,8 +134,8 @@ router.delete(
 ////Comentarios
 
 router.post(
-  "/:id/posts/:postId/comments",
-  validatorIdParam(["id", "postId"]),
+  "/posts/:postId/comments",
+  validatorIdParam(["postId"]),
   validatorExist(User),
   checkBelongsTo(Post, "userId", "postId"),
   validatorSchema(schemaComment),
@@ -144,8 +144,8 @@ router.post(
 
 
 router.put(
-  "/:id/posts/:postId/comments",
-  validatorIdParam(["id", "postId"]),
+  "/posts/:postId/comments",
+  validatorIdParam(["postId"]),
   validatorExist(User),
   checkBelongsTo(Post, "userId", "postId"),
   validatorSchema(schemaComment),
@@ -154,7 +154,7 @@ router.put(
 
 
 router.delete(
-  "/:id/posts/:postId/comments",
+  "/:id/posts/comments",
   validatorIdParam(["id", "postId"]),
   validatorExist(User),
   checkBelongsTo(Post, "userId", "postId"),
