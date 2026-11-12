@@ -133,31 +133,27 @@ router.delete(
 
 ////Comentarios
 
+
 router.post(
-  "/posts/:postId/comments",
-  validatorIdParam(["postId"]),
-  validatorExist(User),
-  checkBelongsTo(Post, "userId", "postId"),
+  "/:id/posts/:postId/comments",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(Post), 
   validatorSchema(schemaComment),
   commentController.addComment
 );
 
-
 router.put(
-  "/posts/:postId/comments",
-  validatorIdParam(["postId"]),
-  validatorExist(User),
-  checkBelongsTo(Post, "userId", "postId"),
+  "/:id/posts/:postId/comments/:commentId",
+  validatorIdParam(["id", "postId", "commentId"]),
+  validatorExist(Post),
   validatorSchema(schemaComment),
   commentController.updateComment
 );
 
-
 router.delete(
-  "/:id/posts/comments",
-  validatorIdParam(["id", "postId"]),
-  validatorExist(User),
-  checkBelongsTo(Post, "userId", "postId"),
+  "/:id/posts/:postId/comments/:commentId",
+  validatorIdParam(["id", "postId", "commentId"]),
+  validatorExist(Post),
   commentController.deleteComment
 );
 
