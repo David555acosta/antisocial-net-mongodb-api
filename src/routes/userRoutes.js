@@ -17,8 +17,7 @@ const {
 } = require("../middlewares/generalValidators/validators"); // Ajusta la ruta si es diferente
 
 const {
-  validatorUnique,
-  validatorPostBelongsToUser,
+  validatorUnique
 } = require("../middlewares/userValidator");
 const { schemaUser } = require("../schemas/user.schema");
 
@@ -98,10 +97,11 @@ router.delete(
 // ==========================================
 
 router.post(
-  "/:id/posts",
-  validadorId,
-  validatorExist(User),
-  postController.createPost,
+    "/:id/posts",
+    validadorId,                          // 1. Valida formato de :id (400)
+    validatorExist(User),
+    validatorSchema(Post),                // 2. Valida que el usuario exista en BD (404)
+    postController.createPost             // 3. Controlador de creación
 );
 
 /**
@@ -109,11 +109,11 @@ router.post(
  * Actualiza una publicación específica de este usuario.
  */
 router.put(
-  "/:id/posts/:postId",
-  validadorId, 
-  validatorExist(User), 
-  validatorPostBelongsToUser, 
-  postController.updatePostById,
+    "/:id/posts/:postId",
+    validatorIdParam(["id", "postId"]),   // 1. Valida el formato de AMBOS IDs de la URL (400)
+    validatorExist(User),                 // 2. Valida que el usuario exista (404)
+    checkBelongsTo(Post, "userId", "postId"), // 3. Valida que el post exista y pertenezca al usuario (404)
+    postController.updatePostById         // 4. Controlador de actualización
 );
 
 /**
@@ -121,11 +121,11 @@ router.put(
  * Elimina una publicación específica de este usuario.
  */
 router.delete(
-  "/:id/posts/:postId",
-  validadorId,
-  validatorExist(User),
-  validatorPostBelongsToUser,
-  postController.deletePostById,
+    "/:id/posts/:postId",
+    validatorIdParam(["id", "postId"]),   // 1. Valida el formato de AMBOS IDs de la URL (400)
+    validatorExist(User),                 // 2. Valida que el usuario exista (404)
+    checkBelongsTo(Post, "userId", "postId"), // 3. Reemplaza al antiguo validador específico de borrado
+    postController.deletePostById         // 4. Controlador de eliminación
 );
 
 /**
@@ -133,10 +133,11 @@ router.delete(
  * Agrega un comentario a una publicación del usuario.
  */
 router.post(
-  "/:id/posts/:postId/comments",
-  validatorIdParam(["id", "postId"]),
-  checkBelongsTo(Post, "userId", "postId"),
-  postController.addCommentToUserPost,
+    "/:id/posts/:postId/comments",
+    validatorIdParam(["id", "postId"]),   // 1. Valida formato de AMBOS IDs (400)
+    validatorExist(User),                 // 💡 Recomendable: asegurar que el usuario dueno también exista antes de comentar
+    checkBelongsTo(Post, "userId", "postId"), // 2. Valida pertenencia del post al usuario (404)
+    postController.addCommentToUserPost   // 3. Controlador para agregar el comentario
 );
 
 

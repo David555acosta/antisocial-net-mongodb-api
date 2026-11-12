@@ -1,76 +1,52 @@
-/*
-const mongoose = require('mongoose');
+const Joi = require('joi');
+const { objectId } = require('./ruta-a-tu-archivo-de-objectId'); // Importas tu helper existente
 
-// Sub-esquema para las imágenes incrustadas dentro del post
-const postImageSchema = new mongoose.Schema({
-    url: {
-        type: String,
-        required: true,
-        trim: true
-    }
-}, { _id: false }); // Opcional: _id: false si no necesitas un _id independiente por cada imagen incrustada
-
-// Sub-esquema para los comentarios incrustados con referencia al usuario
-const commentSchema = new mongoose.Schema({
-    description: {
-        type: String,
-        required: true,
-        trim: true,
-        minlength: 1
-    },
-    userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-        required: true
-    },
-    created_at: {
-        type: Date,
-        default: Date.now
-    }
+// Esquema para validar cada imagen individual dentro del array
+const postImageValidatorSchema = Joi.object({
+    url: Joi.string()
+        .uri()
+        .required()
+        .messages({
+            'string.base': 'La URL de la imagen debe ser un texto.',
+            'string.empty': 'La URL de la imagen no puede estar vacía.',
+            'string.uri': 'La URL de la imagen debe tener un formato válido.',
+            'any.required': 'La URL de la imagen es obligatoria.'
+        })
 });
 
-const postSchema = new mongoose.Schema({
-    // La descripción no es obligatoria, pero si se pasa, se limpia y no debe quedar vacía
-    description: {
-        type: String,
-        required: false,
-        trim: true,
-        validate: {
-            validator: function(v) {
-                // Si viene un valor (no es undefined ni null), validamos que no sea un string vacío
-                return v == null || v.length > 0;
-            },
-            message: 'La descripción no puede estar vacía si se proporciona.'
-        }
-    },
+const createPostSchema = Joi.object({
+    description: Joi.string()
+        .allow('', null)
+        .max(500)
+        .messages({
+            'string.base': 'La descripción debe ser un texto.',
+            'string.max': 'La descripción no puede superar los 500 caracteres.'
+        }),
+    userId: objectId('El ID del usuario').optional(),
 
-    // Referencia al usuario autor del post
-    userId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User',
-        required: true
-    },
+    // Array de imágenes: opcional, puede no venir ninguna o hasta 1000 como máximo
+    post_images: Joi.array()
+        .items(postImageValidatorSchema)
+        .max(1000)
+        .optional()
+        .messages({
+            'array.base': 'Las imágenes deben estar en un formato de lista.',
+            'array.max': 'Un post no puede tener más de 1000 imágenes.'
+        }),
 
-    // Atributo calculado para la fecha de creación
-    created_at: {
-        type: Date,
-        default: Date.now
-    },
+    comentarios: Joi.forbidden().messages({
+        'any.unknown': 'No se pueden enviar comentarios al momento de crear una publicación.'
+    }),
 
-    // Atributo incrustado para las imágenes del post
-    post_images: [postImageSchema],
-
-    // Atributo incrustado para los comentarios (que a su vez referencian a un User)
-    comentarios: [commentSchema],
-
-    // Array de referencias hacia los Tags (permite que el Tag exista aunque se borre del post)
-    tags: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Tag'
-    }]
-}, {
-    timestamps: false // Mantenemos timestamps en false como acordamos / definiste
+    // Tags: array de ObjectIds usando tu helper
+    tags: Joi.array()
+        .items(objectId('El tag'))
+        .optional()
+        .messages({
+            'array.base': 'Los tags deben ser una lista de IDs válidos.'
+        })
 });
 
-// Registro y exportación del modelo Post
-module.exports = mongoose.model('Post', postSchema);*/
+module.exports = {
+    createPostSchema
+};

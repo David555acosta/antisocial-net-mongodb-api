@@ -66,35 +66,32 @@ const validatorSchema = (schema) => (req, res, next) => {
   next();
 };
 
-const checkBelongsTo = (Model, parentField, paramName) => {
-  return async (req, res, next) => {
-    try {
-      const childId = req.params[paramName];
-      const parentId = req.params.id;
 
-      if (!mongoose.Types.ObjectId.isValid(childId)) {
-        return res.status(400).json({
-          message: `El ID proporcionado no es válido.`
-        });
-      }
+const checkBelongsTo = (Model, parentField, childParamName, parentParamName = "id") => {
+    return async (req, res, next) => {
+        try {
+            const childId = req.params[childParamName];
+            const parentId = req.params[parentParamName];
 
-      const document = await Model.findOne({
-        _id: childId,
-        [parentField]: parentId
-      });
+            // Ya no validamos el formato aquí, de eso se encarga validatorIdParam en la ruta.
 
-      if (!document) {
-        return res.status(404).json({
-          message: "El recurso solicitado no existe o no pertenece al elemento asociado."
-        });
-      }
+            const document = await Model.findOne({
+                _id: childId,
+                [parentField]: parentId
+            });
 
-      req.foundDocument = document;
-      next();
-    } catch (error) {
-      next(error);
-    }
-  };
+            if (!document) {
+                return res.status(404).json({
+                    message: "El recurso solicitado no existe o no pertenece al elemento asociado."
+                });
+            }
+
+            req.foundDocument = document;
+            next();
+        } catch (error) {
+            next(error);
+        }
+    };
 };
 
 
