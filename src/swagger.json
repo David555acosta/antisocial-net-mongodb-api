@@ -1,0 +1,403 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "UnaHur Anti-Social Net API",
+    "version": "1.0.0",
+    "description": "API REST para red social migrada a MongoDB y Mongoose."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/redSocial",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [
+    { "name": "Users", "description": "Gestión de usuarios" },
+    { "name": "Followers", "description": "Relaciones de seguimiento entre usuarios" },
+    { "name": "Posts", "description": "Publicaciones de usuarios" },
+    { "name": "Comments", "description": "Comentarios embebidos en publicaciones" },
+    { "name": "Tags", "description": "Etiquetas globales" }
+  ],
+  "components": {
+    "schemas": {
+      "UserInput": {
+        "type": "object",
+        "required": ["nickName"],
+        "properties": {
+          "nickName": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 20,
+            "example": "gerardo_dev"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string", "example": "6732a1b2c3d4e5f6a7b8c9d0" },
+          "nickName": { "type": "string", "example": "gerardo_dev" },
+          "followers": { "type": "array", "items": { "type": "string" } },
+          "following": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "FollowerInput": {
+        "type": "object",
+        "required": ["followerId", "followedId"],
+        "properties": {
+          "followerId": { "type": "string", "example": "6732a1b2c3d4e5f6a7b8c9d0" },
+          "followedId": { "type": "string", "example": "6732a1b2c3d4e5f6a7b8c9d1" }
+        }
+      },
+      "TagInput": {
+        "type": "object",
+        "required": ["description"],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 30,
+            "example": "nodejs"
+          }
+        }
+      },
+      "PostInput": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "example": "Mi primera publicación en MongoDB"
+          },
+          "post_images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {
+                "url": { "type": "string", "format": "uri", "example": "https://ejemplo.com/imagen.jpg" }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "example": "6732a1b2c3d4e5f6a7b8c9d5" }
+          }
+        }
+      },
+      "CommentInput": {
+        "type": "object",
+        "required": ["description", "userId"],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "example": "¡Excelente publicación!"
+          },
+          "userId": {
+            "type": "string",
+            "example": "6732a1b2c3d4e5f6a7b8c9d1"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string" }
+        }
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errores": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "atributo": { "type": "string" },
+                "error": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/users": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Obtener todos los usuarios",
+        "responses": {
+          "200": { "description": "Lista de usuarios" }
+        }
+      },
+      "post": {
+        "tags": ["Users"],
+        "summary": "Crear un usuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Usuario creado" },
+          "400": { "description": "Error de validación Joi", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ValidationErrorResponse" } } } },
+          "409": { "description": "nickName duplicado" }
+        }
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "tags": ["Users"],
+        "summary": "Obtener usuario por ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Usuario encontrado" },
+          "400": { "description": "ObjectId inválido" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      },
+      "put": {
+        "tags": ["Users"],
+        "summary": "Actualizar nickName de un usuario",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Usuario actualizado" },
+          "400": { "description": "Datos o ID inválidos" },
+          "404": { "description": "Usuario no encontrado" },
+          "409": { "description": "nickName ya existe" }
+        }
+      },
+      "delete": {
+        "tags": ["Users"],
+        "summary": "Eliminar usuario y limpiar referencias en followers/following",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Usuario eliminado" },
+          "400": { "description": "ObjectId inválido" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/followers": {
+      "get": {
+        "tags": ["Followers"],
+        "summary": "Obtener todas las relaciones de seguimiento",
+        "responses": {
+          "200": { "description": "Lista de seguimientos" }
+        }
+      },
+      "post": {
+        "tags": ["Followers"],
+        "summary": "Seguir a un usuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/FollowerInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Seguimiento creado" },
+          "400": { "description": "IDs inválidos o iguales (seguirse a sí mismo)" },
+          "404": { "description": "Alguno de los usuarios no existe" },
+          "409": { "description": "El seguimiento ya existe" }
+        }
+      }
+    },
+    "/followers/{followerId}/{followedId}": {
+      "delete": {
+        "tags": ["Followers"],
+        "summary": "Dejar de seguir a un usuario",
+        "parameters": [
+          { "name": "followerId", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "followedId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Seguimiento eliminado" },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "El seguimiento no existe" }
+        }
+      }
+    },
+    "/followers/user/{id}/followers": {
+      "get": {
+        "tags": ["Followers"],
+        "summary": "Obtener seguidores de un usuario",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Lista de seguidores" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/followers/user/{id}/following": {
+      "get": {
+        "tags": ["Followers"],
+        "summary": "Obtener usuarios seguidos por un usuario",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Lista de seguidos" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/tag": {
+      "get": {
+        "tags": ["Tags"],
+        "summary": "Obtener todos los tags",
+        "responses": { "200": { "description": "Lista de tags" } }
+      },
+      "post": {
+        "tags": ["Tags"],
+        "summary": "Crear un tag",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/TagInput" } }
+          }
+        },
+        "responses": {
+          "201": { "description": "Tag creado" },
+          "400": { "description": "Error de validación" },
+          "409": { "description": "El tag ya existe" }
+        }
+      }
+    },
+    "/tag/{id}": {
+      "get": {
+        "tags": ["Tags"],
+        "summary": "Obtener tag por ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Tag encontrado" },
+          "400": { "description": "ID inválido" },
+          "404": { "description": "Tag no encontrado" }
+        }
+      },
+      "put": {
+        "tags": ["Tags"],
+        "summary": "Actualizar tag",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TagInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Tag actualizado" },
+          "404": { "description": "Tag no encontrado" },
+          "409": { "description": "Tag duplicado" }
+        }
+      },
+      "delete": {
+        "tags": ["Tags"],
+        "summary": "Eliminar tag",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "204": { "description": "Tag eliminado" },
+          "404": { "description": "Tag no encontrado" }
+        }
+      }
+    },
+    "/users/{id}/posts": {
+      "post": {
+        "tags": ["Posts"],
+        "summary": "Crear publicación asociada a un usuario",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PostInput" } } }
+        },
+        "responses": {
+          "201": { "description": "Publicación creada" },
+          "400": { "description": "Datos inválidos" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/users/{id}/posts/{postId}": {
+      "put": {
+        "tags": ["Posts"],
+        "summary": "Actualizar publicación de un usuario",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "postId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PostInput" } } }
+        },
+        "responses": {
+          "200": { "description": "Publicación actualizada" },
+          "404": { "description": "Post inexistente o no pertenece al usuario" }
+        }
+      },
+      "delete": {
+        "tags": ["Posts"],
+        "summary": "Eliminar publicación de un usuario",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "postId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Publicación eliminada" },
+          "404": { "description": "Post inexistente o no pertenece al usuario" }
+        }
+      }
+    },
+    "/posts/{id}/author": {
+      "get": {
+        "tags": ["Posts"],
+        "summary": "Obtener el autor de una publicación",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Autor del post" },
+          "400": { "description": "ID inválido" }
+        }
+      }
+    },
+    "/users/{id}/posts/{postId}/comments": {
+      "post": {
+        "tags": ["Comments"],
+        "summary": "Agregar comentario a un post",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+          { "name": "postId", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CommentInput" } } }
+        },
+        "responses": {
+          "201": { "description": "Comentario agregado" },
+          "400": { "description": "Error de validación" },
+          "404": { "description": "Usuario o post no encontrado" }
+        }
+      }
+    }
+  }
+}
