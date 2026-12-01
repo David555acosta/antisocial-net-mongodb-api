@@ -146,8 +146,41 @@ router.delete(
   "/:id/posts/:postId/comments/:commentId",
   validatorIdParam(["id", "postId", "commentId"]),
   validatorExist(User, "id"),
-  validatorExist(Post, "postId"), // Verifica que commentId exista y pertenezca a :id
+  validatorExist(Post, "postId"),
   commentController.deleteComment,
+);
+
+
+
+
+///A fin a imagenes
+
+
+// Imágenes de un post del usuario
+router.post(
+  "/:id/posts/:postId/images",
+  validatorIdParam(["id", "postId"]),
+  validatorExist(User, "id"),
+  validatorExist(Post, "postId"),
+  checkBelongsTo(Post, "userId", "postId"),
+  validatorSchema(postImageValidatorSchema),
+  postController.addPostImage,
+);
+
+router.delete(
+  "/:id/posts/:postId/images/:imageId",
+  validatorIdParam(["id", "postId", "imageId"]),
+  validatorExist(User, "id"),
+  validatorExist(Post, "postId"),
+  checkBelongsTo(Post, "userId", "postId"),
+  validatorSubdocExists(
+    Post,
+    "post_images",
+    "postId",
+    "imageId",
+    "La imagen no existe en esta publicación.",
+  ),
+  postController.deletePostImage,
 );
 
 module.exports = router;

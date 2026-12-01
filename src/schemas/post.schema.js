@@ -5,6 +5,7 @@ const { objectId } = require('./objectId'); // Importas tu helper existente
 const postImageValidatorSchema = Joi.object({
     url: Joi.string()
         .uri()
+        .trim()
         .required()
         .messages({
             'string.base': 'La URL de la imagen debe ser un texto.',
@@ -46,6 +47,8 @@ const schemaPost = Joi.object({
             'array.base': 'Los tags deben ser una lista de IDs válidos.'
         })
 });
+
+
 
 module.exports = {
     schemaPost

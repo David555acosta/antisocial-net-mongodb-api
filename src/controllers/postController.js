@@ -172,6 +172,53 @@ const addCommentToUserPost = async (req, res, next) => {
   }
 };
 
+
+
+const addPostImage = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { url } = req.body;
+
+    const updatedPost = await Post.findByIdAndUpdate(
+      id,
+      { $push: { post_images: { url } } },
+      { new: true, runValidators: true }
+    );
+
+    return res.status(201).json({
+      message: "Imagen agregada con éxito",
+      post: updatedPost,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const deletePostImage = async (req, res, next) => {
+  try {
+    const { id, imageId } = req.params;
+
+    const post = await Post.findById(id).select("post_images");
+    const imageExists = post.post_images.some(
+      (img) => img._id.toString() === imageId
+    );
+
+    if (!imageExists) {
+      return res.status(404).json({
+        message: "La imagen no existe en esta publicación.",
+      });
+    }
+
+    await Post.findByIdAndUpdate(id, {
+      $pull: { post_images: { _id: imageId } },
+    });
+
+    return res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAllPost,
   getPostById,
@@ -181,4 +228,6 @@ module.exports = {
   getPostAuthor,
   getPostComments,
   addCommentToUserPost,
+  addPostImage,
+  deletePostImage
 };
