@@ -19,7 +19,8 @@ const {
 
 const { validatorUnique } = require("../middlewares/userValidator");
 const { schemaUser } = require("../schemas/user.schema");
-const { schemaPost } = require("../schemas/post.schema");
+const { schemaPost , postImageValidatorSchema } = require("../schemas/post.schema");
+const {validatorSubdocExists} = require("../middlewares/postImageValidator");
 const { schemaComment } = require("../schemas/comment.schema");
 
 /**
