@@ -1,25 +1,40 @@
 const Post = require("../db/models/post");
 const Tag = require("../db/models/tag");
+const { conComentariosVisibles } = require("../utils/comentarios");
 
 const getAllPost = async (req, res, next) => {
-  const post = await Post.find().select({
-    description: 1,
-    userId: 1,
-    _id: 1,
-    comments: { $slice: 5 },
-  });
+  try {
+    const posts = await Post.find().select({
+      description: 1,
+      userId: 1,
+      _id: 1,
+      comentarios: 1,
+    });
 
-  res.json({
-    posts: post,
-  });
+    const postsVisibles = posts.map((post) => {
+      const data = conComentariosVisibles(post);
+      data.comentarios = data.comentarios.slice(0, 5);
+      return data;
+    });
+
+    res.json({
+      posts: postsVisibles,
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 const getPostById = async (req, res, next) => {
-  const post = await Post.findById(req.params.id);
+  try {
+    const post = await Post.findById(req.params.id);
 
-  res.json({
-    post: post,
-  });
+    res.json({
+      post: conComentariosVisibles(post),
+    });
+  } catch (error) {
+    next(error);
+  }
 };
 
 //dado un post que se vea el autor

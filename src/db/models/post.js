@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { commentCutoff } = require('../../config/comments');
 
 // Sub-esquema para las imágenes incrustadas dentro del post
 const postImageSchema = new mongoose.Schema({
@@ -26,6 +27,10 @@ const commentSchema = new mongoose.Schema({
         type: Date,
         default: Date.now
     }
+});
+
+commentSchema.virtual('isVisible').get(function () {
+    return this.created_at >= commentCutoff();
 });
 
 const postSchema = new mongoose.Schema({
