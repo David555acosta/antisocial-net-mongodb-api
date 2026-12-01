@@ -51,5 +51,6 @@ const schemaPost = Joi.object({
 
 
 module.exports = {
-    schemaPost
+    schemaPost,
+    postImageValidatorSchema
 };
